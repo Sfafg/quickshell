@@ -1,3 +1,4 @@
+import QtCore
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -9,7 +10,7 @@ Singleton {
     FileView {
         id: fileView
 
-        path: Qt.resolvedUrl("../data/app_usage.txt")
+        path: StandardPaths.writableLocation(StandardPaths.AppDataLocation) + "/app_usage.txt"
         watchChanges: true
         onFileChanged: reload()
         onAdapterUpdated: writeAdapter()
