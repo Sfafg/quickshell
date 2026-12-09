@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Wayland
+import qs
 import qs.modules.controlCenter
 import qs.modules.shutdownMenu
 import qs.services

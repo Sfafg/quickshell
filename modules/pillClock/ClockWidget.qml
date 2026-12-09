@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell.Hyprland
+import qs
 import qs.config
 import qs.modules.controlCenter
 import qs.services

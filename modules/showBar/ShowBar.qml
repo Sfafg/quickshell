@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import qs
 
 Scope {
     Variants {
@@ -68,7 +69,6 @@ Scope {
             }
             Context.statusBar.visible = Context.statusBar.shouldBeVisible;
         }
-
     }
 
 }

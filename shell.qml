@@ -1,6 +1,8 @@
 import QtQuick
 import Quickshell
 import qs.modules.launcher
+import qs.modules.pillClock
+import qs.modules.showBar
 import qs.modules.shutdownMenu
 import qs.services
 
@@ -13,7 +15,7 @@ Scope {
         }
     }
 
-    Bar {
+    PillClock {
     }
 
     AppRunner {
@@ -23,9 +25,6 @@ Scope {
         Component.onCompleted: {
             console.log(Wallpaper.currentWallpaper);
         }
-    }
-
-    NotifyWindow {
     }
 
 }
