@@ -15,14 +15,12 @@ Rectangle {
     border.width: activeFocus ? Theme.selectedBorderWidth : 0
     border.color: Theme.selectedBorder
     Keys.onPressed: (event) => {
-        switch (event.key) {
-        case Navigation.select:
-            Context.shutdownMenu.setVisibility(true);
-            break;
-        default:
-            return ;
-        }
-        event.accepted = true;
+        Navigation.handleKeys(event, {
+            select: () => {
+                Router.navigate("shutdownMenu");
+                Context.shutdownMenu.setVisibility(true);
+            }
+        });
     }
 
     IconImage {

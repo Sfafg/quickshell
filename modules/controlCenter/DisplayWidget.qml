@@ -15,6 +15,6 @@ Widget {
     iconSource: Quickshell.iconPath("preferences-desktop-display")
     isActive: false
     mainText: "Display"
-    secondaryText: Display.monitors[0].mode
+    // secondaryText: Display.monitors[0].mode
     implicitWidth: 260
 }

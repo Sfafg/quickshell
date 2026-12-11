@@ -17,13 +17,11 @@ ClippingRectangle{
     border.width: activeFocus ? Theme.selectedBorderWidth : 0
     border.color: Theme.selectedBorder
     Keys.onPressed: (event) => {
-        switch (event.key) {
-            case Navigation.right: Spotify.player?.next(); break
-            case Navigation.left: Spotify.player?.previous(); break
-            case Navigation.selectAlternative: Spotify.player?.togglePlaying(); break
-            default: return
-        }
-        event.accepted = true
+        Navigation.handleKeys(event, {
+            right: () => { Spotify.player?.next(); },
+            left: () => { Spotify.player?.previous(); },
+            selectAlternative: () => { Spotify.player?.togglePlaying(); }
+        });
     }
 
     MouseArea {

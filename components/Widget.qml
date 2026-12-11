@@ -25,22 +25,20 @@ ClippingRectangle {
     border.width: Theme.selectedBorderWidth
     border.color: activeFocus ? Theme.selectedBorder : "transparent"
     Keys.onPressed: (event) => {
-        switch (event.key) {
-        case Navigation.select:
-            if (!onClick)
-                return ;
+        Navigation.handleKeys(event, {
+            "select": () => {
+                if (!onClick)
+                    return false;
 
-            onClick();
-            break;
-        case Navigation.selectAlternative:
-            if (onIconClick)
+                onClick();
+            },
+            "selectAlternative": () => {
+                if (!onIconClick)
+                    return false;
+
                 onIconClick();
-
-            break;
-        default:
-            return ;
-        }
-        event.accepted = true;
+            }
+        });
     }
 
     MouseArea {
@@ -51,8 +49,6 @@ ClippingRectangle {
     }
 
     RowLayout {
-        // spacing: -10
-
         id: layout
 
         anchors.fill: parent

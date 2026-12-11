@@ -43,49 +43,6 @@ Scope {
         exclusiveZone: 0
         exclusionMode: ExclusionMode.Ignore
 
-        anchors {
-            top: true
-            left: true
-            right: true
-        }
-
-        ClockWidget {
-            id: clockWidget
-
-            anchors.bottom: parent.bottom
-            anchors.horizontalCenter: parent.horizontalCenter
-            timeText: Time.time
-            dateText: controlCenter.visible ? Time.date : ""
-
-            MouseArea {
-                anchors.fill: parent
-                cursorShape: Qt.PointingHandCursor
-                onClicked: {
-                    if (!controlCenter.visible)
-                        Context.statusBar.visible = true;
-
-                    controlCenter.visible = !controlCenter.visible;
-                    controlCenter.focusGrab = controlCenter.visible;
-                    if (controlCenter.visible) {
-                        Context.appRunner.setVisibility(false);
-                        Context.shutdownMenu.setVisibility(false);
-                    }
-                    if (!controlCenter.visible)
-                        Context.statusBar.visible = Context.statusBar.shouldBeVisible;
-
-                }
-            }
-
-            HoverHandler {
-                id: hover
-
-                onHoveredChanged: {
-                    statusBar.beingHovered = hovered;
-                }
-            }
-
-        }
-
         ControlCenter {
             id: controlCenter
 
@@ -102,32 +59,47 @@ Scope {
             anchor.rect.y: statusBar.height + 13
         }
 
-        IpcHandler {
-            function toggle() {
-                if (!controlCenter.visible)
-                    Context.statusBar.visible = true;
-
-                controlCenter.visible = !controlCenter.visible;
-                controlCenter.focusGrab = controlCenter.visible;
-                if (controlCenter.visible) {
-                    Context.appRunner.setVisibility(false);
-                    Context.shutdownMenu.setVisibility(false);
-                }
-                if (!controlCenter.visible)
-                    Context.statusBar.visible = Context.statusBar.shouldBeVisible;
-
-            }
-
-            target: "controlCenter"
+        anchors {
+            top: true
+            left: true
+            right: true
         }
 
-        IpcHandler {
-            function toggle() {
-                statusBar.shouldBeVisible = !statusBar.shouldBeVisible;
-                statusBar.visible = statusBar.shouldBeVisible;
+        ClockWidget {
+            id: clockWidget
+
+            anchors.bottom: parent.bottom
+            anchors.horizontalCenter: parent.horizontalCenter
+            timeText: Time.time
+            dateText: Context.controlCenter.visible ? Time.date : ""
+
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: {
+                    if (!Context.controlCenter.visible)
+                        Context.statusBar.visible = true;
+
+                    Context.controlCenter.visible = !Context.controlCenter.visible;
+                    Context.controlCenter.focusGrab = Context.controlCenter.visible;
+                    if (Context.controlCenter.visible) {
+                        Context.appRunner.setVisibility(false);
+                        Context.shutdownMenu.setVisibility(false);
+                    }
+                    if (!Context.controlCenter.visible)
+                        Context.statusBar.visible = Context.statusBar.shouldBeVisible;
+
+                }
             }
 
-            target: "statusBar"
+            HoverHandler {
+                id: hover
+
+                onHoveredChanged: {
+                    statusBar.beingHovered = hovered;
+                }
+            }
+
         }
 
         mask: Region {

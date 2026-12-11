@@ -137,16 +137,13 @@ ClippingRectangle {
                         root.focus = true;
                     }
                     Keys.onPressed: (event) => {
-                        switch (event.key) {
-                        case Navigation.parent:
-                            text = modelData.mode;
-                            focus = false;
-                            root.focus = true;
-                            break;
-                        default:
-                            return ;
-                        }
-                        event.accepted = true;
+                        Navigation.handleKeys(event, {
+                            parent: () => {
+                                text = modelData.mode;
+                                focus = false;
+                                root.focus = true;
+                            }
+                        });
                     }
 
                     validator: RegularExpressionValidator {
@@ -191,16 +188,13 @@ ClippingRectangle {
                         root.focus = true;
                     }
                     Keys.onPressed: (event) => {
-                        switch (event.key) {
-                        case Navigation.parent:
-                            text = modelData.scale;
-                            focus = false;
-                            root.focus = true;
-                            break;
-                        default:
-                            return ;
-                        }
-                        event.accepted = true;
+                        Navigation.handleKeys(event, {
+                            parent: () => {
+                                text = modelData.scale;
+                                focus = false;
+                                root.focus = true;
+                            }
+                        });
                     }
 
                     validator: RegularExpressionValidator {

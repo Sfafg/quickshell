@@ -37,12 +37,10 @@ Widget{
     busy:Bluetooth.defaultAdapter.discoverable
 
     Keys.onPressed: (event) => {
-        switch (event.key) {
-            case Navigation.down:if(!view.visible)return;view.focus=true; break
-            case Navigation.child: view.visible=!view.visible;  break
-            default: return
-        }
-        event.accepted = true
+        Navigation.handleKeys(event, {
+            down: () => { if (!view.visible) return false; view.focus = true; },
+            child: () => { view.visible = !view.visible; }
+        });
     }
 }
 
@@ -58,22 +56,7 @@ ItemList{
 
     maxShownItemCount: 6
     itemHeight: 40
-
-    Keys.onPressed: (event) => {
-        switch (event.key) {
-            case Navigation.up:if(!outOfBounds)return; widget.focus=true; break
-            case Navigation.down:
-                positionViewAtIndex(currentIndex, ListView.Visible);
-                if (currentIndex >= count - 1)
-                    return ;
-
-                currentIndex = currentIndex + 1;
-                break;
-            case Navigation.parent: view.visible=false; widget.focus=true; break
-            default: return
-        }
-        event.accepted = true
-    }
+    navigationParent: widget
 
     delegate:
     ListItem{
@@ -101,35 +84,20 @@ ItemList{
             }
         }
 
-        MouseArea {
-            id: mouseArea
-            anchors.fill: parent
-            cursorShape: Qt.PointingHandCursor
-            acceptedButtons: Qt.LeftButton | Qt.RightButton
-            onClicked: function(mouse){
-                if(mouse.button=== Qt.LeftButton)
-                {
-                    if(modelData.pairing) modelData.cancelPair()
-                    else if(modelData.paired)
-                        modelData.connected ? modelData.disconnect() : modelData.connect()
-                    else
-                        modelData.pair()
-                }
-                else if(mouse.button === Qt.RightButton)
-                    modelData.forget()
+        onSelected: (button)=>{
+            if (button === Qt.RightButton)
+            {
+                modelData.forget();
+                return
             }
+
+            if(modelData.pairing) modelData.cancelPair()
+            else if(modelData.paired)
+                modelData.connected ? modelData.disconnect() : modelData.connect()
+            else
+                modelData.pair()
         }
-        Keys.onPressed: (event) => {
-            switch (event.key) {
-            case Navigation.select:
-                if(modelData.pairing) modelData.cancelPair()
-                else if(modelData.paired) modelData.connected ? modelData.disconnect() : modelData.connect()
-                else modelData.pair();
-                break
-            default: return
-            }
-            event.accepted = true
-        }
+
     }
 }
 }

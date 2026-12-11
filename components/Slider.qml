@@ -14,23 +14,18 @@ Item {
     implicitWidth: 100
     implicitHeight: 45
     Keys.onPressed: (event) => {
-        switch (event.key) {
-        case Navigation.left:
-            if (!onMoved)
-                return ;
-
-            onMoved(Math.max(0, Math.min(1, value - 0.05)));
-            break;
-        case Navigation.right:
-            if (!onMoved)
-                return ;
-
-            onMoved(Math.max(0, Math.min(1, value + 0.05)));
-            break;
-        default:
-            return ;
-        }
-        event.accepted = true;
+        Navigation.handleKeys(event, {
+            left: () => {
+                if (!onMoved)
+                    return false;
+                onMoved(Math.max(0, Math.min(1, value - 0.05)));
+            },
+            right: () => {
+                if (!onMoved)
+                    return false;
+                onMoved(Math.max(0, Math.min(1, value + 0.05)));
+            }
+        });
     }
 
     ClippingRectangle {

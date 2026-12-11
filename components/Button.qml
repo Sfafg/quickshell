@@ -21,17 +21,13 @@ Rectangle {
     border.width: activeFocus ? Theme.selectedBorderWidth : 0
     border.color: Theme.selectedBorder
     Keys.onPressed: (event) => {
-        switch (event.key) {
-        case Navigation.select:
-            if (!onClick)
-                return ;
-
-            onClick();
-            break;
-        default:
-            return ;
-        }
-        event.accepted = true;
+        Navigation.handleKeys(event, {
+            select: () => {
+                if (!onClick)
+                    return false;
+                onClick();
+            }
+        });
     }
 
     Glow {

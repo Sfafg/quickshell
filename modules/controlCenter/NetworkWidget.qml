@@ -32,23 +32,20 @@ ColumnLayout {
 
         }
         Keys.onPressed: (event) => {
-            switch (event.key) {
-            case Navigation.down:
-                if (!view.visible)
-                    return ;
+            Navigation.handleKeys(event, {
+                "down": () => {
+                    if (!view.visible)
+                        return false;
 
-                view.focus = true;
-                break;
-            case Navigation.child:
-                if (!Wifi.isOn || Wifi.availableNetworks.length == 0)
-                    return ;
+                    view.focus = true;
+                },
+                "child": () => {
+                    if (!Wifi.isOn || Wifi.availableNetworks.length == 0)
+                        return false;
 
-                view.visible = !view.visible;
-                break;
-            default:
-                return ;
-            }
-            event.accepted = true;
+                    view.visible = !view.visible;
+                }
+            });
         }
     }
 
@@ -59,41 +56,11 @@ ColumnLayout {
         model: Wifi.availableNetworks
         maxShownItemCount: 3
         itemHeight: 40
-        Keys.onPressed: (event) => {
-            switch (event.key) {
-            case Navigation.up:
-                if (!outOfBounds)
-                    return ;
-
-                widget.focus = true;
-                break;
-            case Navigation.down:
-                view.positionViewAtIndex(view.currentIndex, ListView.Visible);
-                if (view.currentIndex >= view.count - 1)
-                    return ;
-
-                view.currentIndex = view.currentIndex + 1;
-                break;
-            case Navigation.parent:
-                view.visible = false;
-                widget.focus = true;
-                break;
-            default:
-                return ;
-            }
-            event.accepted = true;
-        }
+        navigationParent: widget
 
         delegate: ListItem {
-            Keys.onPressed: (event) => {
-                switch (event.key) {
-                case Navigation.select:
-                    Wifi.activeWirelessConnection = modelData.ssid;
-                    break;
-                default:
-                    return ;
-                }
-                event.accepted = true;
+            onSelected: (button) => {
+                Wifi.activeWirelessConnection = modelData.ssid;
             }
 
             RowLayout {
@@ -135,14 +102,6 @@ ColumnLayout {
                     text: Utils.limitStr(modelData.ssid, 20)
                 }
 
-            }
-
-            MouseArea {
-                id: mouseArea
-
-                anchors.fill: parent
-                cursorShape: Qt.PointingHandCursor
-                onClicked: Wifi.activeWirelessConnection = modelData.ssid
             }
 
         }

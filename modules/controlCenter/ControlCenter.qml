@@ -37,6 +37,24 @@ PopupWindow {
         }
     }
 
+    Connections {
+        function onVisibleChanged() {
+            if (window.visible)
+                return ;
+
+            networkWidget.widgetFocus |= networkWidget.more.focus;
+            audioWidget.widgetFocus |= audioWidget.more.focus;
+            bluetoothWidget.widgetFocus |= bluetoothWidget.more.focus;
+            displayWidget.widgetFocus |= displayWidget.more.focus;
+            networkWidget.more.visible = false;
+            audioWidget.more.visible = false;
+            bluetoothWidget.more.visible = false;
+            dispPosWidget.visible = false;
+        }
+
+        target: window
+    }
+
     Rectangle {
         id: content
 
@@ -65,41 +83,23 @@ PopupWindow {
                     widgetFocus: true
                     Layout.alignment: Qt.AlignTop
                     Keys.onPressed: (event) => {
-                        switch (event.key) {
-                        case Navigation.right:
-                            audioWidget.widgetFocus = true;
-                            break;
-                        case Navigation.down:
-                            bluetoothWidget.widgetFocus = true;
-                            break;
-                        case Navigation.parent:
-                            console.log("Esape");
-                            if (networkWidget.moreActive) {
-                                networkWidget.onMore();
-                                break;
+                        Navigation.handleKeys(event, {
+                            "right": () => {
+                                audioWidget.widgetFocus = true;
+                            },
+                            "down": () => {
+                                bluetoothWidget.widgetFocus = true;
+                            },
+                            "parent": () => {
+                                if (networkWidget.moreActive) {
+                                    networkWidget.onMore();
+                                    return ;
+                                }
+                                window.focusGrab = false;
+                                window.visible = false;
                             }
-                            window.focusGrab = false;
-                            window.visible = false;
-                            break;
-                        default:
-                            return ;
-                        }
-                        event.accepted = true;
+                        });
                     }
-
-                    Connections {
-                        function onVisibleChanged() {
-                            if (!window.visible) {
-                                if (networkWidget.more.focus)
-                                    networkWidget.widgetFocus = true;
-
-                                networkWidget.more.visible = false;
-                            }
-                        }
-
-                        target: window
-                    }
-
                 }
 
                 AudioWidget {
@@ -107,40 +107,23 @@ PopupWindow {
 
                     Layout.alignment: Qt.AlignTop
                     Keys.onPressed: (event) => {
-                        switch (event.key) {
-                        case Navigation.left:
-                            networkWidget.widgetFocus = true;
-                            break;
-                        case Navigation.down:
-                            notifiactionDisabledWidget.widgetFocus = true;
-                            break;
-                        case Navigation.parent:
-                            if (audioWidget.moreActive) {
-                                audioWidget.onMore();
-                                break;
+                        Navigation.handleKeys(event, {
+                            "left": () => {
+                                networkWidget.widgetFocus = true;
+                            },
+                            "down": () => {
+                                notifiactionDisabledWidget.widgetFocus = true;
+                            },
+                            "parent": () => {
+                                if (audioWidget.moreActive) {
+                                    audioWidget.onMore();
+                                    return ;
+                                }
+                                window.focusGrab = false;
+                                window.visible = false;
                             }
-                            window.focusGrab = false;
-                            window.visible = false;
-                            break;
-                        default:
-                            return ;
-                        }
-                        event.accepted = true;
+                        });
                     }
-
-                    Connections {
-                        function onVisibleChanged() {
-                            if (!window.visible) {
-                                if (audioWidget.more.focus)
-                                    audioWidget.widgetFocus = true;
-
-                                audioWidget.more.visible = false;
-                            }
-                        }
-
-                        target: window
-                    }
-
                 }
 
             }
@@ -153,46 +136,29 @@ PopupWindow {
 
                     Layout.alignment: Qt.AlignTop
                     Keys.onPressed: (event) => {
-                        switch (event.key) {
-                        case Navigation.up:
-                            networkWidget.widgetFocus = true;
-                            if (networkWidget.moreActive)
-                                networkWidget.more.focus = true;
+                        Navigation.handleKeys(event, {
+                            "up": () => {
+                                networkWidget.widgetFocus = true;
+                                if (networkWidget.moreActive)
+                                    networkWidget.more.focus = true;
 
-                            break;
-                        case Navigation.down:
-                            displayWidget.widgetFocus = true;
-                            break;
-                        case Navigation.right:
-                            notifiactionDisabledWidget.widgetFocus = true;
-                            break;
-                        case Navigation.parent:
-                            if (bluetoothWidget.moreActive) {
-                                bluetoothWidget.onMore();
-                                break;
+                            },
+                            "down": () => {
+                                displayWidget.widgetFocus = true;
+                            },
+                            "right": () => {
+                                notifiactionDisabledWidget.widgetFocus = true;
+                            },
+                            "parent": () => {
+                                if (bluetoothWidget.moreActive) {
+                                    bluetoothWidget.onMore();
+                                    return ;
+                                }
+                                window.focusGrab = false;
+                                window.visible = false;
                             }
-                            window.focusGrab = false;
-                            window.visible = false;
-                            break;
-                        default:
-                            return ;
-                        }
-                        event.accepted = true;
+                        });
                     }
-
-                    Connections {
-                        function onVisibleChanged() {
-                            if (!window.visible) {
-                                if (bluetoothWidget.more.focus)
-                                    bluetoothWidget.widgetFocus = true;
-
-                                bluetoothWidget.more.visible = false;
-                            }
-                        }
-
-                        target: window
-                    }
-
                 }
 
                 NotificationDisabledWidget {
@@ -200,27 +166,24 @@ PopupWindow {
 
                     Layout.alignment: Qt.AlignTop
                     Keys.onPressed: (event) => {
-                        switch (event.key) {
-                        case Navigation.left:
-                            bluetoothWidget.widgetFocus = true;
-                            break;
-                        case Navigation.down:
-                            shutdownWidget.focus = true;
-                            break;
-                        case Navigation.up:
-                            audioWidget.widgetFocus = true;
-                            if (audioWidget.moreActive)
-                                audioWidget.more.focus = true;
+                        Navigation.handleKeys(event, {
+                            "left": () => {
+                                bluetoothWidget.widgetFocus = true;
+                            },
+                            "down": () => {
+                                shutdownWidget.focus = true;
+                            },
+                            "up": () => {
+                                audioWidget.widgetFocus = true;
+                                if (audioWidget.moreActive)
+                                    audioWidget.more.focus = true;
 
-                            break;
-                        case Navigation.parent:
-                            window.focusGrab = false;
-                            window.visible = false;
-                            break;
-                        default:
-                            return ;
-                        }
-                        event.accepted = true;
+                            },
+                            "parent": () => {
+                                window.focusGrab = false;
+                                window.visible = false;
+                            }
+                        });
                     }
                 }
 
@@ -238,52 +201,35 @@ PopupWindow {
                         dispPosWidget.visible = !dispPosWidget.visible;
                     }
                     Keys.onPressed: (event) => {
-                        switch (event.key) {
-                        case Navigation.up:
-                            bluetoothWidget.widgetFocus = true;
-                            if (bluetoothWidget.moreActive)
-                                bluetoothWidget.more.focus = true;
+                        Navigation.handleKeys(event, {
+                            "up": () => {
+                                bluetoothWidget.widgetFocus = true;
+                                if (bluetoothWidget.moreActive)
+                                    bluetoothWidget.more.focus = true;
 
-                            break;
-                        case Navigation.down:
-                            volumeSlider.sliderFocus = true;
-                            break;
-                        case Navigation.right:
-                            searchWidget.focus = true;
-                            break;
-                        case Navigation.child:
-                            dispPosWidget.visible = true;
-                            break;
-                        case Navigation.parent:
-                            if (dispPosWidget.moreActive) {
-                                dispPosWidget.onMore();
-                                break;
-                            }
-                            if (!dispPosWidget.visible) {
-                                window.focusGrab = false;
-                                window.visible = false;
-                            }
-                            dispPosWidget.visible = false;
-                            break;
-                        default:
-                            return ;
-                        }
-                        event.accepted = true;
-                    }
-
-                    Connections {
-                        function onVisibleChanged() {
-                            if (!window.visible) {
-                                if (displayWidget.more.focus)
-                                    displayWidget.widgetFocus = true;
-
+                            },
+                            "down": () => {
+                                volumeSlider.sliderFocus = true;
+                            },
+                            "right": () => {
+                                searchWidget.focus = true;
+                            },
+                            "child": () => {
+                                dispPosWidget.visible = true;
+                            },
+                            "parent": () => {
+                                if (dispPosWidget.moreActive) {
+                                    dispPosWidget.onMore();
+                                    return ;
+                                }
+                                if (!dispPosWidget.visible) {
+                                    window.focusGrab = false;
+                                    window.visible = false;
+                                }
                                 dispPosWidget.visible = false;
                             }
-                        }
-
-                        target: window
+                        });
                     }
-
                 }
 
                 SearchWidget {
@@ -291,27 +237,24 @@ PopupWindow {
 
                     Layout.alignment: Qt.AlignVCenter
                     Keys.onPressed: (event) => {
-                        switch (event.key) {
-                        case Navigation.up:
-                            notifiactionDisabledWidget.widgetFocus = true;
-                            break;
-                        case Navigation.down:
-                            volumeSlider.sliderFocus = true;
-                            break;
-                        case Navigation.left:
-                            displayWidget.widgetFocus = true;
-                            break;
-                        case Navigation.right:
-                            shutdownWidget.focus = true;
-                            break;
-                        case Navigation.parent:
-                            window.focusGrab = false;
-                            window.visible = false;
-                            break;
-                        default:
-                            return ;
-                        }
-                        event.accepted = true;
+                        Navigation.handleKeys(event, {
+                            "up": () => {
+                                notifiactionDisabledWidget.widgetFocus = true;
+                            },
+                            "down": () => {
+                                volumeSlider.sliderFocus = true;
+                            },
+                            "left": () => {
+                                displayWidget.widgetFocus = true;
+                            },
+                            "right": () => {
+                                shutdownWidget.focus = true;
+                            },
+                            "parent": () => {
+                                window.focusGrab = false;
+                                window.visible = false;
+                            }
+                        });
                     }
                 }
 
@@ -320,24 +263,21 @@ PopupWindow {
 
                     Layout.alignment: Qt.AlignVCenter
                     Keys.onPressed: (event) => {
-                        switch (event.key) {
-                        case Navigation.up:
-                            notifiactionDisabledWidget.widgetFocus = true;
-                            break;
-                        case Navigation.down:
-                            volumeSlider.sliderFocus = true;
-                            break;
-                        case Navigation.left:
-                            searchWidget.focus = true;
-                            break;
-                        case Navigation.parent:
-                            window.focusGrab = false;
-                            window.visible = false;
-                            break;
-                        default:
-                            return ;
-                        }
-                        event.accepted = true;
+                        Navigation.handleKeys(event, {
+                            "up": () => {
+                                notifiactionDisabledWidget.widgetFocus = true;
+                            },
+                            "down": () => {
+                                volumeSlider.sliderFocus = true;
+                            },
+                            "left": () => {
+                                searchWidget.focus = true;
+                            },
+                            "parent": () => {
+                                window.focusGrab = false;
+                                window.visible = false;
+                            }
+                        });
                     }
                 }
 
@@ -359,23 +299,20 @@ PopupWindow {
 
                 implicitWidth: parent.width
                 Keys.onPressed: (event) => {
-                    switch (event.key) {
-                    case Navigation.up:
-                        displayWidget.widgetFocus = true;
-                        break;
-                    case Navigation.down:
-                        if (brightnessSliders.count > 0)
-                            brightnessSliders.itemAt(0).sliderFocus = true;
+                    Navigation.handleKeys(event, {
+                        "up": () => {
+                            displayWidget.widgetFocus = true;
+                        },
+                        "down": () => {
+                            if (brightnessSliders.count > 0)
+                                brightnessSliders.itemAt(0).sliderFocus = true;
 
-                        break;
-                    case Navigation.parent:
-                        window.focusGrab = false;
-                        window.visible = false;
-                        break;
-                    default:
-                        return ;
-                    }
-                    event.accepted = true;
+                        },
+                        "parent": () => {
+                            window.focusGrab = false;
+                            window.visible = false;
+                        }
+                    });
                 }
             }
 
@@ -391,36 +328,34 @@ PopupWindow {
                     display: modelData
                     implicitWidth: parent.width
                     Keys.onPressed: (event) => {
-                        switch (event.key) {
-                        case Navigation.up:
-                            if (index > 0)
-                                brightnessSliders.itemAt(index - 1).sliderFocus = true;
-                            else
-                                volumeSlider.sliderFocus = true;
-                            break;
-                        case Navigation.down:
-                            if (index < brightnessSliders.count - 1)
-                                brightnessSliders.itemAt(index + 1).sliderFocus = true;
-                            else if (spotifyWidget.visible)
-                                spotifyWidget.focus = true;
-                            else if (notificationsWidget.visible)
-                                notificationsWidget.notificationList.focus = true;
-                            else
-                                return ;
-                            break;
-                        case Navigation.select:
-                        case Navigation.selectAlternative:
-                            console.log("DBG select on brightness slider display=" + modelData.number);
-                            Ddc.togglePower(modelData.number);
-                            break;
-                        case Navigation.parent:
-                            window.focusGrab = false;
-                            window.visible = false;
-                            break;
-                        default:
-                            return ;
-                        }
-                        event.accepted = true;
+                        Navigation.handleKeys(event, {
+                            "up": () => {
+                                if (index > 0)
+                                    brightnessSliders.itemAt(index - 1).sliderFocus = true;
+                                else
+                                    volumeSlider.sliderFocus = true;
+                            },
+                            "down": () => {
+                                if (index < brightnessSliders.count - 1)
+                                    brightnessSliders.itemAt(index + 1).sliderFocus = true;
+                                else if (spotifyWidget.visible)
+                                    spotifyWidget.focus = true;
+                                else if (notificationsWidget.visible)
+                                    notificationsWidget.notificationList.focus = true;
+                                else
+                                    return false;
+                            },
+                            "select": () => {
+                                Ddc.togglePower(modelData.number);
+                            },
+                            "selectAlternative": () => {
+                                Ddc.togglePower(modelData.number);
+                            },
+                            "parent": () => {
+                                window.focusGrab = false;
+                                window.visible = false;
+                            }
+                        });
                     }
                 }
 
@@ -432,26 +367,23 @@ PopupWindow {
                 implicitWidth: parent.width
                 implicitHeight: 150
                 Keys.onPressed: (event) => {
-                    switch (event.key) {
-                    case Navigation.up:
-                        if (brightnessSliders.count > 0)
-                            brightnessSliders.itemAt(brightnessSliders.count - 1).sliderFocus = true;
+                    Navigation.handleKeys(event, {
+                        "up": () => {
+                            if (brightnessSliders.count > 0)
+                                brightnessSliders.itemAt(brightnessSliders.count - 1).sliderFocus = true;
 
-                        break;
-                    case Navigation.down:
-                        if (!notificationsWidget.visible)
-                            return ;
+                        },
+                        "down": () => {
+                            if (!notificationsWidget.visible)
+                                return false;
 
-                        notificationsWidget.notificationList.focus = true;
-                        break;
-                    case Navigation.parent:
-                        window.focusGrab = false;
-                        window.visible = false;
-                        break;
-                    default:
-                        return ;
-                    }
-                    event.accepted = true;
+                            notificationsWidget.notificationList.focus = true;
+                        },
+                        "parent": () => {
+                            window.focusGrab = false;
+                            window.visible = false;
+                        }
+                    });
                 }
             }
 
@@ -462,27 +394,24 @@ PopupWindow {
                 id: notificationsWidget
 
                 Keys.onPressed: (event) => {
-                    switch (event.key) {
-                    case Navigation.parent:
-                        if (spotifyWidget.visible) {
-                            spotifyWidget.focus = true;
-                        } else {
-                            window.focusGrab = false;
-                            window.visible = false;
+                    Navigation.handleKeys(event, {
+                        "parent": () => {
+                            if (spotifyWidget.visible) {
+                                spotifyWidget.focus = true;
+                            } else {
+                                window.focusGrab = false;
+                                window.visible = false;
+                            }
+                        },
+                        "up": () => {
+                            if (spotifyWidget.visible)
+                                spotifyWidget.focus = true;
+                            else if (brightnessSliders.count > 0)
+                                brightnessSliders.itemAt(brightnessSliders.count - 1).sliderFocus = true;
+                            else
+                                return false;
                         }
-                        break;
-                    case Navigation.up:
-                        if (spotifyWidget.visible)
-                            spotifyWidget.focus = true;
-                        else if (brightnessSliders.count > 0)
-                            brightnessSliders.itemAt(brightnessSliders.count - 1).sliderFocus = true;
-                        else
-                            return ;
-                        break;
-                    default:
-                        return ;
-                    }
-                    event.accepted = true;
+                    });
                 }
             }
 

@@ -15,14 +15,11 @@ Rectangle {
     border.width: activeFocus ? Theme.selectedBorderWidth : 0
     border.color: Theme.selectedBorder
     Keys.onPressed: (event) => {
-        switch (event.key) {
-        case Navigation.select:
-            Context.appRunner.setVisibility(true);
-            break;
-        default:
-            return ;
-        }
-        event.accepted = true;
+        Navigation.handleKeys(event, {
+            select: () => {
+                Navigate.to("appLauncher");
+            }
+        });
     }
 
     IconImage {
@@ -42,7 +39,7 @@ Rectangle {
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
-        onClicked: Context.appRunner.setVisibility(true)
+        onClicked: Navigate.to("appLauncher")
     }
 
 }

@@ -26,6 +26,7 @@ Singleton {
         if (ThemePicker.theme == "night")
             return Qt.hsva(0.63, 0.5, 0.7, 1);
 
+        return Qt.hsva(0, 0, 0, 1);
     }
     property color accent1: Qt.hsva(accent.hsvHue, accent.hsvSaturation - 0.04, accent.hsvValue - 0.18, 1)
     property color accent2: Qt.hsva(accent.hsvHue, accent.hsvSaturation - 0.33, accent.hsvValue - 0.52, 1)
