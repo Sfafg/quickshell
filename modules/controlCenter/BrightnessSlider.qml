@@ -56,7 +56,7 @@ Item {
             layer.enabled: true
 
             layer.effect: ColorOverlay {
-                color: root.display && root.display.powerOn ? Theme.text1 : Theme.accent
+                color: root.display && root.display.powerOn ? Theme.accent : Theme.text1
             }
 
         }

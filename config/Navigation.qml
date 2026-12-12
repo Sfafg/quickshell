@@ -13,7 +13,6 @@ Singleton {
     property int selectAlternative: Qt.Key_Space
 
     function handleKeys(event, navigationObject) {
-        event.accepted = false;
         let handleKey = (field) => {
             if (navigationObject[field] === undefined)
                 return ;

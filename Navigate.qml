@@ -19,15 +19,22 @@ Singleton {
         if (view == Context.controlCenter || view == Context.shutdownMenu)
             Context.statusBar.visible = true;
 
+        if (view.focusGrab !== undefined)
+            view.focusGrab = true;
+
         view.visible = true;
+    }
+
+    function toggle(view) {
+        if (!view.visible)
+            Navigate.to(view);
+        else
+            view.visible = false;
     }
 
     IpcHandler {
         function toggle() {
-            if (!Context.controlCenter.visible)
-                Navigate.to(Context.controlCenter);
-            else
-                Context.controlCenter.visible = false;
+            Navigate.toggle(Context.controlCenter);
         }
 
         target: "controlCenter"
@@ -44,10 +51,7 @@ Singleton {
 
     IpcHandler {
         function toggle() {
-            if (!Context.appLauncher.visible)
-                Navigate.to(Context.appLauncher);
-            else
-                Context.appLauncher.visible = false;
+            Navigate.toggle(Context.appLauncher);
         }
 
         target: "appRunner"
@@ -55,10 +59,7 @@ Singleton {
 
     IpcHandler {
         function toggle() {
-            if (!Context.shutdownMenu.visible)
-                Navigate.to(Context.shutdownMenu);
-            else
-                Context.shutdownMenu.visible = false;
+            Navigate.toggle(Context.shutdownMenu);
         }
 
         target: "shutdownMenu"

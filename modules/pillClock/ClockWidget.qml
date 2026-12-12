@@ -50,48 +50,10 @@ Rectangle {
         color: Theme.textSecondary
     }
 
-    WorkspaceWidget {
-        id: workspaceWidget
-
-        visible: false
-        anchors.centerIn: parent
-        implicitWidth: parent.width - 10
-        anchors.bottom: parent.bottom
-        scale: 0.9
-        reduced: true
-    }
-
-    Connections {
-        function onFocusedWorkspaceChanged() {
-            if (Context.controlCenter.visible)
-                return ;
-
-            workspaceWidget.visible = true;
-            text.visible = false;
-            timer.running = false;
-            timer.running = true;
-        }
-
-        target: Hyprland
-    }
-
-    Connections {
-        function onVisibleChanged() {
-            if (!Context.controlCenter.visible)
-                return ;
-
-            workspaceWidget.visible = false;
-            text.visible = true;
-            timer.running = false;
-        }
-
-        target: Context.controlCenter
-    }
-
     Timer {
         id: timer
 
-        interval: 1000
+        interval: 100
         running: false
         repeat: false
         onTriggered: {

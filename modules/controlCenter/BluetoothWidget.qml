@@ -42,6 +42,7 @@ Widget{
             child: () => { view.visible = !view.visible; }
         });
     }
+
 }
 
 ItemList{

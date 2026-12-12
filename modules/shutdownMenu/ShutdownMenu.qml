@@ -11,6 +11,8 @@ import qs.services
 PopupWindow {
     id: shutdownMenu
 
+    property alias focusGrab: grab.active
+
     onVisibleChanged: {
         if (!visible && !Context.statusBar.beingHovered)
             Context.statusBar.visible = Context.statusBar.shouldBeVisible;

@@ -12,9 +12,8 @@ Widget {
 
     property alias widgetFocus: widget.focus
 
+    secondaryText: Display.monitors[0]?.mode.replace("@", "\n") || ""
     iconSource: Quickshell.iconPath("preferences-desktop-display")
     isActive: false
     mainText: "Display"
-    // secondaryText: Display.monitors[0].mode
-    implicitWidth: 260
 }

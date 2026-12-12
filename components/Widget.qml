@@ -100,7 +100,7 @@ ClippingRectangle {
         }
 
         ColumnLayout {
-            spacing: -3
+            spacing: -2
             Layout.alignment: Qt.AlignLeft
 
             Text {
@@ -118,6 +118,7 @@ ClippingRectangle {
                 font.pixelSize: Fnt.fontSize2
                 font.family: Fnt.fontFamily
                 color: isActive ? Theme.textSecondaryInverted : Theme.textSecondary
+                lineHeight: 0.7
             }
 
         }

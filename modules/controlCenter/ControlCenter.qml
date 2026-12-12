@@ -29,7 +29,7 @@ PopupWindow {
         id: grab
 
         windows: [window]
-        active: true
+        active: false
         onActiveChanged: {
             if (!active)
                 window.visible = false;
@@ -112,7 +112,7 @@ PopupWindow {
                                 networkWidget.widgetFocus = true;
                             },
                             "down": () => {
-                                notifiactionDisabledWidget.widgetFocus = true;
+                                displayWidget.widgetFocus = true;
                             },
                             "parent": () => {
                                 if (audioWidget.moreActive) {
@@ -144,10 +144,14 @@ PopupWindow {
 
                             },
                             "down": () => {
-                                displayWidget.widgetFocus = true;
+                                if (dispPosWidget.visible) {
+                                    dispPosWidget.focus = true;
+                                    return ;
+                                }
+                                searchWidget.focus = true;
                             },
                             "right": () => {
-                                notifiactionDisabledWidget.widgetFocus = true;
+                                displayWidget.widgetFocus = true;
                             },
                             "parent": () => {
                                 if (bluetoothWidget.moreActive) {
@@ -161,38 +165,6 @@ PopupWindow {
                     }
                 }
 
-                NotificationDisabledWidget {
-                    id: notifiactionDisabledWidget
-
-                    Layout.alignment: Qt.AlignTop
-                    Keys.onPressed: (event) => {
-                        Navigation.handleKeys(event, {
-                            "left": () => {
-                                bluetoothWidget.widgetFocus = true;
-                            },
-                            "down": () => {
-                                shutdownWidget.focus = true;
-                            },
-                            "up": () => {
-                                audioWidget.widgetFocus = true;
-                                if (audioWidget.moreActive)
-                                    audioWidget.more.focus = true;
-
-                            },
-                            "parent": () => {
-                                window.focusGrab = false;
-                                window.visible = false;
-                            }
-                        });
-                    }
-                }
-
-            }
-
-            RowLayout {
-                spacing: parent.spacing
-                Layout.alignment: Qt.AlignLeft
-
                 DisplayWidget {
                     id: displayWidget
 
@@ -203,19 +175,26 @@ PopupWindow {
                     Keys.onPressed: (event) => {
                         Navigation.handleKeys(event, {
                             "up": () => {
+                                audioWidget.widgetFocus = true;
+                                if (audioWidget.moreActive)
+                                    audioWidget.more.focus = true;
+
+                            },
+                            "left": () => {
                                 bluetoothWidget.widgetFocus = true;
                                 if (bluetoothWidget.moreActive)
                                     bluetoothWidget.more.focus = true;
 
                             },
                             "down": () => {
-                                volumeSlider.sliderFocus = true;
-                            },
-                            "right": () => {
-                                searchWidget.focus = true;
+                                if (dispPosWidget.visible) {
+                                    dispPosWidget.focus = true;
+                                    return ;
+                                }
+                                shutdownWidget.focus = true;
                             },
                             "child": () => {
-                                dispPosWidget.visible = true;
+                                dispPosWidget.visible = !dispPosWidget.visible;
                             },
                             "parent": () => {
                                 if (dispPosWidget.moreActive) {
@@ -232,20 +211,49 @@ PopupWindow {
                     }
                 }
 
+            }
+
+            DisplayPositionWidget {
+                id: dispPosWidget
+
+                visible: false
+                Keys.onPressed: (event) => {
+                    Navigation.handleKeys(event, {
+                        "up": () => {
+                            displayWidget.focus = true;
+                        },
+                        "down": () => {
+                            searchWidget.focus = true;
+                        },
+                        "parent": () => {
+                            displayWidget.focus = true;
+                        }
+                    });
+                }
+            }
+
+            RowLayout {
+                spacing: parent.spacing
+                Layout.alignment: Qt.AlignCenter
+
                 SearchWidget {
                     id: searchWidget
 
                     Layout.alignment: Qt.AlignVCenter
                     Keys.onPressed: (event) => {
                         Navigation.handleKeys(event, {
-                            "up": () => {
-                                notifiactionDisabledWidget.widgetFocus = true;
-                            },
                             "down": () => {
                                 volumeSlider.sliderFocus = true;
                             },
-                            "left": () => {
-                                displayWidget.widgetFocus = true;
+                            "up": () => {
+                                if (dispPosWidget.visible) {
+                                    dispPosWidget.focus = true;
+                                    return ;
+                                }
+                                bluetoothWidget.widgetFocus = true;
+                                if (bluetoothWidget.moreActive)
+                                    bluetoothWidget.more.focus = true;
+
                             },
                             "right": () => {
                                 shutdownWidget.focus = true;
@@ -265,7 +273,10 @@ PopupWindow {
                     Keys.onPressed: (event) => {
                         Navigation.handleKeys(event, {
                             "up": () => {
-                                notifiactionDisabledWidget.widgetFocus = true;
+                                displayWidget.widgetFocus = true;
+                                if (dispPosWidget.visible)
+                                    dispPosWidget.focus = true;
+
                             },
                             "down": () => {
                                 volumeSlider.sliderFocus = true;
@@ -283,17 +294,6 @@ PopupWindow {
 
             }
 
-            DisplayPositionWidget {
-                id: dispPosWidget
-
-                visible: false
-                onFocusChanged: {
-                    if (focus)
-                        displayWidget.focus = true;
-
-                }
-            }
-
             VolumeSlider {
                 id: volumeSlider
 
@@ -301,7 +301,7 @@ PopupWindow {
                 Keys.onPressed: (event) => {
                     Navigation.handleKeys(event, {
                         "up": () => {
-                            displayWidget.widgetFocus = true;
+                            searchWidget.focus = true;
                         },
                         "down": () => {
                             if (brightnessSliders.count > 0)

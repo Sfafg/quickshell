@@ -23,6 +23,7 @@ Singleton {
             pendingCommand = command;
         }
     }
+
     Connections {
         function onRunningChanged() {
             if (!setMonitorInfo.running && pendingCommand !== "") {

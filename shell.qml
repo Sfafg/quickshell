@@ -7,7 +7,7 @@ import qs.modules.shutdownMenu
 import qs.services
 
 // Dodać zakresy dla ustawień monitorów
-// Dodać nawigacje klawiaturą przy nawigacji monitorów
+// Jak się przełącza na inny workspace (taki który nie jest otworzony) podczas gdy view jest otwarte to traci focus
 Scope {
     Component.onCompleted: {
         console.log(Navigate.id);
