@@ -10,6 +10,7 @@ PopupWindow {
     id: window
 
     property alias focusGrab: grab.active
+    property var focusX: 0
 
     visible: false
     color: "transparent"
@@ -86,6 +87,7 @@ PopupWindow {
                         Navigation.handleKeys(event, {
                             "right": () => {
                                 audioWidget.widgetFocus = true;
+                                focusX = 1;
                             },
                             "down": () => {
                                 bluetoothWidget.widgetFocus = true;
@@ -110,6 +112,7 @@ PopupWindow {
                         Navigation.handleKeys(event, {
                             "left": () => {
                                 networkWidget.widgetFocus = true;
+                                focusX = 0;
                             },
                             "down": () => {
                                 displayWidget.widgetFocus = true;
@@ -152,6 +155,7 @@ PopupWindow {
                             },
                             "right": () => {
                                 displayWidget.widgetFocus = true;
+                                focusX = 1;
                             },
                             "parent": () => {
                                 if (bluetoothWidget.moreActive) {
@@ -181,6 +185,7 @@ PopupWindow {
 
                             },
                             "left": () => {
+                                focusX = 0;
                                 bluetoothWidget.widgetFocus = true;
                                 if (bluetoothWidget.moreActive)
                                     bluetoothWidget.more.focus = true;
@@ -220,10 +225,22 @@ PopupWindow {
                 Keys.onPressed: (event) => {
                     Navigation.handleKeys(event, {
                         "up": () => {
-                            displayWidget.focus = true;
+                            if (focusX == 0) {
+                                bluetoothWidget.widgetFocus = true;
+                                if (bluetoothWidget.moreActive)
+                                    bluetoothWidget.more.focus = true;
+
+                            } else if (focusX == 1) {
+                                displayWidget.widgetFocus = true;
+                            }
                         },
                         "down": () => {
-                            searchWidget.focus = true;
+                            if (focusX == 0)
+                                searchWidget.focus = true;
+
+                            if (focusX == 1)
+                                shutdownWidget.focus = true;
+
                         },
                         "parent": () => {
                             displayWidget.focus = true;
@@ -257,6 +274,7 @@ PopupWindow {
                             },
                             "right": () => {
                                 shutdownWidget.focus = true;
+                                focusX = 1;
                             },
                             "parent": () => {
                                 window.focusGrab = false;
@@ -283,6 +301,7 @@ PopupWindow {
                             },
                             "left": () => {
                                 searchWidget.focus = true;
+                                focusX = 0;
                             },
                             "parent": () => {
                                 window.focusGrab = false;
@@ -301,7 +320,12 @@ PopupWindow {
                 Keys.onPressed: (event) => {
                     Navigation.handleKeys(event, {
                         "up": () => {
-                            searchWidget.focus = true;
+                            if (focusX == 0)
+                                searchWidget.focus = true;
+
+                            if (focusX == 1)
+                                shutdownWidget.focus = true;
+
                         },
                         "down": () => {
                             if (brightnessSliders.count > 0)
