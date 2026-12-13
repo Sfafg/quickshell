@@ -47,7 +47,7 @@ Rectangle {
             }
         }
         onReleased: (mouse) => {
-            let monitors = Display.monitors.slice();
+            let monitors = MonitorsConfig.monitors.slice();
             for (let monitor of monitors) {
                 if (monitor.output == modelData.output) {
                     monitor.x = Math.round(modelData.x);
@@ -86,8 +86,7 @@ Rectangle {
                     break;
 
             }
-            Display.prefferedMonitors = monitors;
-            Display.monitors = monitors;
+            MonitorsConfig.writeConfig(monitors);
         }
     }
 
@@ -115,14 +114,13 @@ Rectangle {
             font.pixelSize: Fnt.fontSize3
             font.family: Fnt.fontFamily
             onAccepted: {
-                for (let monitor of Display.monitors) {
+                for (let monitor of MonitorsConfig.monitors) {
                     if (monitor.output == modelData.output) {
                         monitor.mode = text;
                         break;
                     }
                 }
-                Display.monitors = Display.monitors.slice();
-                Display.prefferedMonitors = Display.monitors;
+                MonitorsConfig.writeConfig(monitors);
                 focus = false;
                 root.focus = true;
             }
@@ -170,14 +168,13 @@ Rectangle {
             font.family: Fnt.fontFamily
             color: modelData.disabled ? Theme.textSecondary : Theme.text1
             onAccepted: {
-                for (let monitor of Display.monitors) {
+                for (let monitor of MonitorsConfig.monitors) {
                     if (monitor.output == modelData.output) {
                         monitor.scale = text;
                         break;
                     }
                 }
-                Display.monitors = Display.monitors.slice();
-                Display.prefferedMonitors = Display.monitors;
+                MonitorsConfig.writeConfig(monitors);
                 focus = false;
                 root.focus = true;
             }
@@ -211,14 +208,13 @@ Rectangle {
             id: turnOff
 
             onClick: function() {
-                for (let monitor of Display.monitors) {
+                for (let monitor of MonitorsConfig.monitors) {
                     if (monitor.output == modelData.output) {
                         monitor.disabled = !monitor.disabled;
                         break;
                     }
                 }
-                Display.monitors = Display.monitors.slice();
-                Display.prefferedMonitors = Display.monitors;
+                MonitorsConfig.writeConfig(monitors);
             }
             Keys.onPressed: (event) => {
                 Navigation.handleKeys(event, {
@@ -246,7 +242,7 @@ Rectangle {
             id: rotateButton
 
             onClick: function() {
-                for (let monitor of Display.monitors) {
+                for (let monitor of MonitorsConfig.monitors) {
                     if (monitor.output == modelData.output) {
                         let isFlipped = monitor.transform >= 4;
                         monitor.transform = (monitor.transform + 1) % 4 + isFlipped * 4;
@@ -254,8 +250,7 @@ Rectangle {
                         break;
                     }
                 }
-                Display.monitors = Display.monitors.slice();
-                Display.prefferedMonitors = Display.monitors;
+                MonitorsConfig.writeConfig(monitors);
             }
             Keys.onPressed: (event) => {
                 Navigation.handleKeys(event, {
@@ -284,7 +279,7 @@ Rectangle {
             id: mirrorButton
 
             onClick: function() {
-                for (let monitor of Display.monitors) {
+                for (let monitor of MonitorsConfig.monitors) {
                     if (monitor.output == modelData.output) {
                         let isFlipped = monitor.transform >= 4;
                         isFlipped = !isFlipped;
@@ -292,8 +287,7 @@ Rectangle {
                         break;
                     }
                 }
-                Display.monitors = Display.monitors.slice();
-                Display.prefferedMonitors = Display.monitors;
+                MonitorsConfig.writeConfig(monitors);
             }
             Keys.onPressed: (event) => {
                 Navigation.handleKeys(event, {

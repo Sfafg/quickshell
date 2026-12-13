@@ -10,16 +10,16 @@ import qs.services
 ClippingRectangle {
     id: root
 
-    property real minX: Math.min.apply(null, Display.monitors.map((m) => {
+    property real minX: Math.min.apply(null, MonitorsConfig.monitors.map((m) => {
         return m.x;
     }))
-    property real minY: Math.min.apply(null, Display.monitors.map((m) => {
+    property real minY: Math.min.apply(null, MonitorsConfig.monitors.map((m) => {
         return m.y;
     }))
-    property real maxX: Math.max.apply(null, Display.monitors.map((m) => {
+    property real maxX: Math.max.apply(null, MonitorsConfig.monitors.map((m) => {
         return m.x + m.displayWidth;
     }))
-    property real maxY: Math.max.apply(null, Display.monitors.map((m) => {
+    property real maxY: Math.max.apply(null, MonitorsConfig.monitors.map((m) => {
         return m.y + m.displayHeight;
     }))
     property real scale: width / (maxX - minX) * 0.87
@@ -41,7 +41,7 @@ ClippingRectangle {
     Repeater {
         id: displays
 
-        model: Display.monitors
+        model: MonitorsConfig.monitors
 
         DisplayItem {
             x: modelData.x * root.scale + (root.width - (maxX + minX) * root.scale) / 2

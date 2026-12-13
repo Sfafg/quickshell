@@ -11,6 +11,7 @@ import qs.services
 Scope {
     Component.onCompleted: {
         console.log(Navigate.id);
+        console.log(MonitorsConfig.id);
     }
 
     ShowBar {
